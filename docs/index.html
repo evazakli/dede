@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <title>İbrahim Azaklı — El Yazması Defter (1955)</title>
+  <meta name="description" content="İbrahim Azaklı'nın 23 Nisan 1955 tarihli el yazması defteri. Hızlı, yüksek çözünürlüklü ve rahat okuma deneyimi için hazırlanmış dijital arşiv.">
+  <meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191614" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233d2e22'/%3E%3Cpath d='M18 16h12c4 0 6 2 6 6v28c-1.5-2-4-3-7-3H18V16zm28 0H34c-4 0-6 2-6 6v28c1.5-2 4-3 7-3h11V16z' fill='%23f4efe6'/%3E%3C/svg%3E">
+
+  <!-- Critical CSS: instant first paint with zero layout shift -->
+  <style>
+    :root {
+      --bg-l: #f3ede2;
+      --bg-d: #181512;
+      --surface-l: #fbf8f3;
+      --surface-d: #221e1a;
+      --ink-l: #261f18;
+      --ink-d: #ece3d6;
+      --muted-l: #6a5d4f;
+      --muted-d: #ab9e8d;
+      --line-l: rgba(61, 46, 34, 0.14);
+      --line-d: rgba(236, 227, 214, 0.13);
+      --accent-l: #7b4b2a;
+      --accent-d: #d4a373;
+      --paper-shadow-l: 0 18px 46px rgba(42, 30, 18, 0.16), 0 3px 10px rgba(42, 30, 18, 0.08);
+      --paper-shadow-d: 0 22px 54px rgba(0, 0, 0, 0.52), 0 4px 14px rgba(0, 0, 0, 0.36);
+
+      --bg: var(--bg-l);
+      --surface: var(--surface-l);
+      --ink: var(--ink-l);
+      --muted: var(--muted-l);
+      --line: var(--line-l);
+      --accent: var(--accent-l);
+      --paper-shadow: var(--paper-shadow-l);
+      --header-h: 56px;
+      --footer-h: 64px;
+      --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+      color-scheme: light dark;
+      accent-color: var(--accent);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-d);
+        --surface: var(--surface-d);
+        --ink: var(--ink-d);
+        --muted: var(--muted-d);
+        --line: var(--line-d);
+        --accent: var(--accent-d);
+        --paper-shadow: var(--paper-shadow-d);
+      }
+    }
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-l), var(--bg-d));
+        --surface: light-dark(var(--surface-l), var(--surface-d));
+        --ink: light-dark(var(--ink-l), var(--ink-d));
+        --muted: light-dark(var(--muted-l), var(--muted-d));
+        --line: light-dark(var(--line-l), var(--line-d));
+        --accent: light-dark(var(--accent-l), var(--accent-d));
+        --paper-shadow: light-dark(var(--paper-shadow-l), var(--paper-shadow-d));
+      }
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body {
+      display: grid;
+      grid-template-rows: var(--header-h) 1fr var(--footer-h);
+      height: 100dvh;
+      overflow: hidden;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 0;
+    }
+    .stage {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px max(12px, env(safe-area-inset-right)) 12px max(12px, env(safe-area-inset-left));
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+    .viewport {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .spread {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 100%;
+      max-width: 100%;
+      transform-origin: center center;
+    }
+    .page-frame {
+      position: relative;
+      height: 100%;
+      width: auto;
+      max-height: 100%;
+      max-width: 100%;
+      aspect-ratio: 1200 / 1714;
+      background: #e9e0cf;
+      border-radius: 3px;
+      box-shadow: var(--paper-shadow);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (max-aspect-ratio: 3/4) {
+      .page-frame {
+        width: 100%;
+        height: auto;
+      }
+    }
+    .page-frame picture, .page-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .bottombar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 max(14px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(14px, env(safe-area-inset-left));
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      z-index: 20;
+    }
+    .is-hidden { display: none !important; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+
+  <!-- Non-critical styles deferred without blocking initial paint -->
+  <link rel="preload" href="styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="styles.css"></noscript>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <button
+        type="button"
+        id="btn-drawer"
+        class="icon-btn"
+        aria-label="Sayfa listesini ve küçük resimleri aç"
+        aria-controls="drawer"
+        aria-expanded="false"
+        title="Tüm sayfalar (G)"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+      </button>
+      <div class="brand-text">
+        <h1 class="brand-title">İbrahim Azaklı</h1>
+        <span class="brand-sub">El Yazması Defter · 1955</span>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <button type="button" id="btn-page-jump" class="page-pill" aria-label="Sayfa numarasına git">
+        <span id="page-indicator">Kapak</span>
+        <span class="page-pill-sep">/</span>
+        <span id="page-total">360</span>
+      </button>
+    </div>
+
+    <div class="topbar-actions">
+      <button
+        type="button"
+        id="btn-bookmark"
+        class="icon-btn"
+        aria-label="Bu sayfaya yer imi ekle"
+        aria-pressed="false"
+        title="Yer imi ekle / kaldır (B)"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18l-6-4-6 4V4z"/>
+        </svg>
+      </button>
+      <button
+        type="button"
+        id="btn-spread"
+        class="icon-btn spread-toggle"
+        aria-label="Çift sayfa görünümünü aç"
+        aria-pressed="false"
+        title="Çift sayfa görünümü (D)"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 5h8a2 2 0 0 1 2 2v13a1.5 1.5 0 0 0-1.5-1.5H2V5z"/>
+          <path d="M22 5h-8a2 2 0 0 0-2 2v13a1.5 1.5 0 0 1 1.5-1.5H22V5z"/>
+        </svg>
+      </button>
+      <button
+        type="button"
+        id="btn-settings"
+        class="icon-btn"
+        popovertarget="settings-popover"
+        aria-label="Okuma ayarları"
+        title="Okuma ayarları"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+      <button
+        type="button"
+        id="btn-fullscreen"
+        class="icon-btn hide-sm"
+        aria-label="Tam ekran"
+        title="Tam ekran (F)"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage" aria-label="Kitap okuyucu">
+    <!-- Quick floating prev/next click targets -->
+    <button type="button" id="nav-prev" class="edge-nav edge-prev" aria-label="Önceki sayfa" title="Önceki sayfa (←)">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    </button>
+
+    <div class="viewport" id="viewport">
+      <div class="spread" id="spread">
+        <!-- LCP image directly in initial HTML so browser preload scanner fetches immediately -->
+        <figure class="page-frame" id="page-primary">
+          <div class="page-skeleton" aria-hidden="true"></div>
+          <picture id="pic-primary">
+            <source id="src-primary-avif" type="image/avif" srcset="pages/read/0.avif">
+            <source id="src-primary-webp" type="image/webp" srcset="pages/read/0.webp">
+            <img
+              id="img-primary"
+              data-page-id="0"
+              src="pages/read/0.webp"
+              alt="İbrahim Azaklı el yazması defter — Kapak sayfası"
+              width="1200"
+              height="1714"
+              fetchpriority="high"
+              decoding="sync"
+              draggable="false"
+            >
+          </picture>
+        </figure>
+
+        <figure class="page-frame is-hidden" id="page-secondary">
+          <div class="page-skeleton" aria-hidden="true"></div>
+          <picture id="pic-secondary">
+            <source id="src-secondary-avif" type="image/avif" srcset="">
+            <source id="src-secondary-webp" type="image/webp" srcset="">
+            <img
+              id="img-secondary"
+              src=""
+              alt=""
+              width="1200"
+              height="1714"
+              decoding="async"
+              draggable="false"
+            >
+          </picture>
+        </figure>
+      </div>
+    </div>
+
+    <button type="button" id="nav-next" class="edge-nav edge-next" aria-label="Sonraki sayfa" title="Sonraki sayfa (→)">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18l6-6-6-6"/>
+      </svg>
+    </button>
+
+    <!-- Historical / editorial page note pill -->
+    <div id="page-note" class="page-note is-hidden" role="note"></div>
+
+    <!-- Resume reading toast -->
+    <div id="resume-toast" class="toast is-hidden" role="status" aria-live="polite">
+      <span id="resume-text">Kaldığınız yerden devam edebilirsiniz.</span>
+      <button type="button" id="btn-resume-go" class="toast-btn">Devam Et</button>
+      <button type="button" id="btn-resume-dismiss" class="toast-close" aria-label="Kapat">×</button>
+    </div>
+
+    <!-- Screen reader live status -->
+    <div id="sr-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <footer class="bottombar" id="bottombar">
+    <div class="scrubber-wrap">
+      <span class="scrubber-num" id="scrub-current">1</span>
+      <div class="scrubber-track-box">
+        <input
+          type="range"
+          id="page-slider"
+          class="scrubber"
+          min="0"
+          max="359"
+          value="0"
+          step="1"
+          aria-label="Sayfa seçici"
+        >
+        <output id="scrub-bubble" class="scrub-bubble is-hidden" for="page-slider">Kapak</output>
+      </div>
+      <span class="scrubber-num" id="scrub-total">360</span>
+    </div>
+
+    <div class="zoom-controls" aria-label="Yakınlaştırma">
+      <button type="button" id="btn-zoom-out" class="icon-btn icon-btn-sm" aria-label="Uzaklaştır" title="Uzaklaştır (-)">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M5 12h14"/>
+        </svg>
+      </button>
+      <button type="button" id="btn-zoom-reset" class="zoom-readout" aria-label="Yakınlaştırmayı sıfırla" title="Sıfırla (0)">100%</button>
+      <button type="button" id="btn-zoom-in" class="icon-btn icon-btn-sm" aria-label="Yakınlaştır" title="Yakınlaştır (+)">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Settings Popover (progressive disclosure for theme & ink readability) -->
+  <div id="settings-popover" popover class="settings-panel" aria-label="Okuma ayarları">
+    <div class="settings-group">
+      <span class="settings-label">Yazı Belirginliği</span>
+      <div class="segmented" role="radiogroup" aria-label="Mürekkepleri belirginleştir">
+        <button type="button" class="seg-btn" data-filter="original" aria-pressed="true">Orijinal</button>
+        <button type="button" class="seg-btn" data-filter="crisp" aria-pressed="false">Netleştir</button>
+        <button type="button" class="seg-btn" data-filter="mono" aria-pressed="false">Siyah-Beyaz</button>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <span class="settings-label">Görünüm Teması</span>
+      <div class="segmented" role="radiogroup" aria-label="Tema seçimi">
+        <button type="button" class="seg-btn" data-theme="system" aria-pressed="true">Sistem</button>
+        <button type="button" class="seg-btn" data-theme="light" aria-pressed="false">Açık</button>
+        <button type="button" class="seg-btn" data-theme="dark" aria-pressed="false">Koyu</button>
+      </div>
+    </div>
+
+    <div class="settings-divider"></div>
+
+    <div class="settings-links">
+      <button type="button" id="btn-open-info" class="menu-row">
+        <span>Defter Hakkında & Kısayollar</span>
+        <kbd>?</kbd>
+      </button>
+    </div>
+  </div>
+
+  <!-- Thumbnail & Bookmarks Navigation Drawer (native modal <dialog> with scroll-snap swipe) -->
+  <dialog class="Drawer" id="drawer" aria-label="Sayfa listesi ve yer imleri">
+    <div class="Drawer-scroller">
+      <aside class="Drawer-sheet">
+        <div class="drawer-header">
+          <div class="drawer-tabs" role="tablist" aria-label="İçerik sekmeleri">
+            <button type="button" role="tab" id="tab-all" class="drawer-tab" aria-selected="true" aria-controls="panel-all">Sayfalar</button>
+            <button type="button" role="tab" id="tab-bookmarks" class="drawer-tab" aria-selected="false" aria-controls="panel-bookmarks">Yer İmleri (<span id="bm-count">0</span>)</button>
+          </div>
+          <button type="button" id="drawer-close" class="icon-btn" aria-label="Kapat" autofocus>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="drawer-search-row" id="drawer-search-row">
+          <label class="sr-only" for="jump-input">Sayfa numarası ara veya git</label>
+          <input type="text" id="jump-input" class="jump-input" inputmode="decimal" placeholder="Sayfa no yazıp Enter (örn. 151.1, 200)">
+          <button type="button" id="jump-go-btn" class="jump-btn">Git</button>
+        </div>
+
+        <div class="drawer-body" id="panel-all" role="tabpanel" aria-labelledby="tab-all">
+          <div class="thumb-grid" id="thumb-grid"></div>
+        </div>
+
+        <div class="drawer-body is-hidden" id="panel-bookmarks" role="tabpanel" aria-labelledby="tab-bookmarks">
+          <div id="bookmarks-list" class="bookmarks-list"></div>
+        </div>
+      </aside>
+    </div>
+  </dialog>
+
+  <!-- Quick Jump Dialog -->
+  <dialog id="jump-dialog" class="modal-card" closedby="any" aria-labelledby="jump-dialog-title">
+    <h2 id="jump-dialog-title" class="modal-title">Sayfaya Git</h2>
+    <p class="modal-desc">Defter üzerindeki sayfa numarasını yazın (Kapak için <code>0</code>, ara sayfa için <code>151.1</code>).</p>
+    <form id="jump-form" method="dialog" class="jump-form">
+      <input type="text" id="jump-modal-input" class="jump-input" inputmode="decimal" placeholder="Örn: 42" autofocus>
+      <div class="modal-actions">
+        <button type="submit" value="cancel" class="btn-secondary">İptal</button>
+        <button type="submit" value="go" class="btn-primary">Git</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Info & Keyboard Shortcuts Dialog -->
+  <dialog id="info-dialog" class="modal-card" closedby="any" aria-labelledby="info-dialog-title">
+    <div class="modal-head">
+      <h2 id="info-dialog-title" class="modal-title">Defter Hakkında</h2>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" aria-label="Kapat">×</button>
+      </form>
+    </div>
+    <p class="modal-desc">
+      <strong>İbrahim Azaklı</strong> tarafından <strong>23 Nisan 1955</strong> tarihinde kaleme alınan bu el yazması defter
+      (<em>T.C.G. Sultanhisar — As.sb. Gölcük · Rize-Pazar</em>), orijinal dokusu korunarak hızlı ve akıcı
+      okuma için dijital ortama aktarılmıştır.
+    </p>
+    <p class="modal-desc modal-note">
+      Toplam <strong>360 tarama sayfası</strong> yer alır. 151. sayfada yazarın kırmızı notuyla belirtilen ara sayfa
+      <code>151.1</code> sırasındadır; 344. sayfadan sonra yazarın numaralandırma hatası nedeniyle numara
+      <code>349</code> olarak devam eder (eksik sayfa yoktur). Defter <code>362</code>. sayfada
+      <em>"Devamı ikinci defterde"</em> notuyla son bulur.
+    </p>
+    <h3 class="shortcuts-title">Klavye Kısayolları</h3>
+    <dl class="shortcuts-list">
+      <div><dt><kbd>←</kbd> / <kbd>→</kbd></dt><dd>Önceki / sonraki sayfa</dd></div>
+      <div><dt><kbd>Space</kbd></dt><dd>Sonraki sayfa</dd></div>
+      <div><dt><kbd>+</kbd> / <kbd>-</kbd> / <kbd>0</kbd></dt><dd>Yakınlaştır / uzaklaştır / sıfırla</dd></div>
+      <div><dt><kbd>Çift tık</kbd></dt><dd>Tıklanan yeri büyüt / küçült</dd></div>
+      <div><dt><kbd>G</kbd></dt><dd>Küçük resimler ve sayfa listesi</dd></div>
+      <div><dt><kbd>D</kbd></dt><dd>Tek / çift sayfa görünümü</dd></div>
+      <div><dt><kbd>B</kbd></dt><dd>Yer imi ekle / kaldır</dd></div>
+      <div><dt><kbd>F</kbd></dt><dd>Tam ekran</dd></div>
+    </dl>
+    <div class="modal-actions">
+      <form method="dialog">
+        <button type="submit" class="btn-primary" autofocus>Anladım</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
